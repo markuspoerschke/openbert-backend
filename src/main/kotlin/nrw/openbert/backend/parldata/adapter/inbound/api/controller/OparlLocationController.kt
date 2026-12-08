@@ -17,7 +17,6 @@ import nrw.openbert.backend.parldata.application.port.outbound.repository.Resolv
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedLocationRepository
 import org.springdoc.core.annotations.ParameterObject
 import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
@@ -47,7 +46,7 @@ class OparlLocationController(
     fun list(
         @PathVariable bodyId: UUID,
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlListDto<OparlLocationDto>> {
+    ): OparlListDto<OparlLocationDto> {
         if (!resolvedBodyRepository.existsById(bodyId)) {
             throw ResponseStatusException(HttpStatus.NOT_FOUND, "Body $bodyId does not exist.")
         }
@@ -57,17 +56,15 @@ class OparlLocationController(
                 .findAll(pagination.toListSpecification(bodyId = bodyId), pagination.toSpringPageRequest())
                 .map(locationMapper::toDto)
 
-        return ResponseEntity.ok(
-            OparlListDto(
-                id = urlGenerator.location.list(bodyId, pagination),
-                data = locations.toList(),
-                pagination = listPaginationMapper.toDto(locations),
-                links =
-                    listLinksMapper.toDto(
-                        locations,
-                        { page -> urlGenerator.location.list(bodyId, pagination.copy(page = page)) },
-                    ),
-            ),
+        return OparlListDto(
+            id = urlGenerator.location.list(bodyId, pagination),
+            data = locations.toList(),
+            pagination = listPaginationMapper.toDto(locations),
+            links =
+                listLinksMapper.toDto(
+                    locations,
+                    { page -> urlGenerator.location.list(bodyId, pagination.copy(page = page)) },
+                ),
         )
     }
 
@@ -76,7 +73,7 @@ class OparlLocationController(
     fun get(
         @PathVariable bodyId: UUID,
         @PathVariable locationId: UUID,
-    ): ResponseEntity<OparlLocationDto> {
+    ): OparlLocationDto {
         val location =
             resolvedLocationRepository
                 .findByIdAndBodyId(locationId, bodyId)
@@ -87,6 +84,6 @@ class OparlLocationController(
                     )
                 }
 
-        return ResponseEntity.ok(locationMapper.toDto(location))
+        return locationMapper.toDto(location)
     }
 }

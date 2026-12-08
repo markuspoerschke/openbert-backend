@@ -17,7 +17,6 @@ import nrw.openbert.backend.parldata.application.port.outbound.repository.Resolv
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedMembershipRepository
 import org.springdoc.core.annotations.ParameterObject
 import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
@@ -47,7 +46,7 @@ class OparlMembershipController(
     fun list(
         @PathVariable bodyId: UUID,
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlListDto<OparlMembershipDto>> {
+    ): OparlListDto<OparlMembershipDto> {
         if (!resolvedBodyRepository.existsById(bodyId)) {
             throw ResponseStatusException(HttpStatus.NOT_FOUND, "Body $bodyId does not exist.")
         }
@@ -57,17 +56,15 @@ class OparlMembershipController(
                 .findAll(pagination.toListSpecification(bodyId = bodyId), pagination.toSpringPageRequest())
                 .map { membershipMapper.toDto(it) }
 
-        return ResponseEntity.ok(
-            OparlListDto(
-                id = urlGenerator.membership.list(bodyId, pagination),
-                data = memberships.toList(),
-                pagination = listPaginationMapper.toDto(memberships),
-                links =
-                    listLinksMapper.toDto(
-                        memberships,
-                        { page -> urlGenerator.membership.list(bodyId, pagination.copy(page = page)) },
-                    ),
-            ),
+        return OparlListDto(
+            id = urlGenerator.membership.list(bodyId, pagination),
+            data = memberships.toList(),
+            pagination = listPaginationMapper.toDto(memberships),
+            links =
+                listLinksMapper.toDto(
+                    memberships,
+                    { page -> urlGenerator.membership.list(bodyId, pagination.copy(page = page)) },
+                ),
         )
     }
 
@@ -76,7 +73,7 @@ class OparlMembershipController(
     fun get(
         @PathVariable bodyId: UUID,
         @PathVariable membershipId: UUID,
-    ): ResponseEntity<OparlMembershipDto> {
+    ): OparlMembershipDto {
         val membership =
             resolvedMembershipRepository
                 .findByIdAndBodyId(membershipId, bodyId)
@@ -87,6 +84,6 @@ class OparlMembershipController(
                     )
                 }
 
-        return ResponseEntity.ok(membershipMapper.toDto(membership))
+        return membershipMapper.toDto(membership)
     }
 }

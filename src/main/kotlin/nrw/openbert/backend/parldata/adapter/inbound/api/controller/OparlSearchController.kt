@@ -16,7 +16,6 @@ import nrw.openbert.backend.parldata.application.port.model.SearchCriteria
 import nrw.openbert.backend.parldata.domain.enums.OparlType
 import org.springdoc.core.annotations.ParameterObject
 import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
@@ -46,7 +45,7 @@ class OparlSearchController(
         @Parameter(description = "List of OParl types to filter by (e.g., PERSON, ORGANIZATION)")
         @RequestParam(required = false) types: List<String>?,
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlSearchResultListDto> {
+    ): OparlSearchResultListDto {
         val searchText = text?.trim()
         val invalidText = searchText != null && !SEARCHABLE_TEXT.containsMatchIn(searchText)
         if (invalidText) {
@@ -76,28 +75,26 @@ class OparlSearchController(
                 .toUriString()
         val totalPages = resultPage.totalPages
 
-        return ResponseEntity.ok(
-            OparlSearchResultListDto(
-                id = baseUrl,
-                data = resultPage.content,
-                pagination =
-                    OparlListPaginationDto(
-                        totalElements = Math.toIntExact(resultPage.totalElements),
-                        elementsPerPage = pagination.size,
-                        currentPage = pagination.page,
-                        totalPages = totalPages,
-                    ),
-                links =
-                    createLinks(
-                        baseUrl = baseUrl,
-                        searchText = searchText,
-                        bodies = bodies,
-                        types = types,
-                        currentPage = pagination.page,
-                        totalPages = totalPages,
-                        size = pagination.size,
-                    ),
-            ),
+        return OparlSearchResultListDto(
+            id = baseUrl,
+            data = resultPage.content,
+            pagination =
+                OparlListPaginationDto(
+                    totalElements = Math.toIntExact(resultPage.totalElements),
+                    elementsPerPage = pagination.size,
+                    currentPage = pagination.page,
+                    totalPages = totalPages,
+                ),
+            links =
+                createLinks(
+                    baseUrl = baseUrl,
+                    searchText = searchText,
+                    bodies = bodies,
+                    types = types,
+                    currentPage = pagination.page,
+                    totalPages = totalPages,
+                    size = pagination.size,
+                ),
         )
     }
 

@@ -17,7 +17,6 @@ import nrw.openbert.backend.parldata.application.port.outbound.repository.Resolv
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedConsultationRepository
 import org.springdoc.core.annotations.ParameterObject
 import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
@@ -47,7 +46,7 @@ class OparlConsultationController(
     fun list(
         @PathVariable bodyId: UUID,
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlListDto<OparlConsultationDto>> {
+    ): OparlListDto<OparlConsultationDto> {
         if (!resolvedBodyRepository.existsById(bodyId)) {
             throw ResponseStatusException(HttpStatus.NOT_FOUND, "Body $bodyId does not exist.")
         }
@@ -57,17 +56,15 @@ class OparlConsultationController(
                 .findAll(pagination.toListSpecification(bodyId = bodyId), pagination.toSpringPageRequest())
                 .map(consultationMapper::toDto)
 
-        return ResponseEntity.ok(
-            OparlListDto(
-                id = urlGenerator.consultation.list(bodyId, pagination),
-                data = consultations.toList(),
-                pagination = listPaginationMapper.toDto(consultations),
-                links =
-                    listLinksMapper.toDto(
-                        consultations,
-                        { page -> urlGenerator.consultation.list(bodyId, pagination.copy(page = page)) },
-                    ),
-            ),
+        return OparlListDto(
+            id = urlGenerator.consultation.list(bodyId, pagination),
+            data = consultations.toList(),
+            pagination = listPaginationMapper.toDto(consultations),
+            links =
+                listLinksMapper.toDto(
+                    consultations,
+                    { page -> urlGenerator.consultation.list(bodyId, pagination.copy(page = page)) },
+                ),
         )
     }
 
@@ -76,7 +73,7 @@ class OparlConsultationController(
     fun get(
         @PathVariable bodyId: UUID,
         @PathVariable consultationId: UUID,
-    ): ResponseEntity<OparlConsultationDto> {
+    ): OparlConsultationDto {
         val consultation =
             resolvedConsultationRepository
                 .findByIdAndBodyId(
@@ -89,6 +86,6 @@ class OparlConsultationController(
                     )
                 }
 
-        return ResponseEntity.ok(consultationMapper.toDto(consultation))
+        return consultationMapper.toDto(consultation)
     }
 }

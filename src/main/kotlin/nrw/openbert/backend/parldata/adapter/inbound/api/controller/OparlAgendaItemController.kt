@@ -17,7 +17,6 @@ import nrw.openbert.backend.parldata.application.port.outbound.repository.Resolv
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedBodyRepository
 import org.springdoc.core.annotations.ParameterObject
 import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
@@ -47,7 +46,7 @@ class OparlAgendaItemController(
     fun list(
         @PathVariable bodyId: UUID,
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlListDto<OparlAgendaItemDto>> {
+    ): OparlListDto<OparlAgendaItemDto> {
         if (!resolvedBodyRepository.existsById(bodyId)) {
             throw ResponseStatusException(HttpStatus.NOT_FOUND, "Body $bodyId does not exist.")
         }
@@ -57,17 +56,15 @@ class OparlAgendaItemController(
                 .findAll(pagination.toListSpecification(bodyId = bodyId), pagination.toSpringPageRequest())
                 .map(agendaItemMapper::toDto)
 
-        return ResponseEntity.ok(
-            OparlListDto(
-                id = urlGenerator.agendaItem.list(bodyId, pagination),
-                data = agendaItems.toList(),
-                pagination = listPaginationMapper.toDto(agendaItems),
-                links =
-                    listLinksMapper.toDto(
-                        agendaItems,
-                        { page -> urlGenerator.agendaItem.list(bodyId, pagination.copy(page = page)) },
-                    ),
-            ),
+        return OparlListDto(
+            id = urlGenerator.agendaItem.list(bodyId, pagination),
+            data = agendaItems.toList(),
+            pagination = listPaginationMapper.toDto(agendaItems),
+            links =
+                listLinksMapper.toDto(
+                    agendaItems,
+                    { page -> urlGenerator.agendaItem.list(bodyId, pagination.copy(page = page)) },
+                ),
         )
     }
 
@@ -76,7 +73,7 @@ class OparlAgendaItemController(
     fun get(
         @PathVariable bodyId: UUID,
         @PathVariable agendaItemId: UUID,
-    ): ResponseEntity<OparlAgendaItemDto> {
+    ): OparlAgendaItemDto {
         val agendaItem =
             resolvedAgendaItemRepository
                 .findByIdAndBodyId(agendaItemId, bodyId)
@@ -87,6 +84,6 @@ class OparlAgendaItemController(
                     )
                 }
 
-        return ResponseEntity.ok(agendaItemMapper.toDto(agendaItem))
+        return agendaItemMapper.toDto(agendaItem)
     }
 }

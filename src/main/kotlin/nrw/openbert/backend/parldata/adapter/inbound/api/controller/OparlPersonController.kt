@@ -17,7 +17,6 @@ import nrw.openbert.backend.parldata.application.port.outbound.repository.Resolv
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedPersonRepository
 import org.springdoc.core.annotations.ParameterObject
 import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
@@ -47,7 +46,7 @@ class OparlPersonController(
     fun list(
         @PathVariable bodyId: UUID,
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlListDto<OparlPersonDto>> {
+    ): OparlListDto<OparlPersonDto> {
         if (!resolvedBodyRepository.existsById(bodyId)) {
             throw ResponseStatusException(HttpStatus.NOT_FOUND, "Body $bodyId does not exist.")
         }
@@ -57,17 +56,15 @@ class OparlPersonController(
                 .findAll(pagination.toListSpecification(bodyId = bodyId), pagination.toSpringPageRequest())
                 .map(personMapper::toDto)
 
-        return ResponseEntity.ok(
-            OparlListDto(
-                id = urlGenerator.person.list(bodyId, pagination),
-                data = persons.toList(),
-                pagination = listPaginationMapper.toDto(persons),
-                links =
-                    listLinksMapper.toDto(
-                        persons,
-                        { page -> urlGenerator.person.list(bodyId, pagination.copy(page = page)) },
-                    ),
-            ),
+        return OparlListDto(
+            id = urlGenerator.person.list(bodyId, pagination),
+            data = persons.toList(),
+            pagination = listPaginationMapper.toDto(persons),
+            links =
+                listLinksMapper.toDto(
+                    persons,
+                    { page -> urlGenerator.person.list(bodyId, pagination.copy(page = page)) },
+                ),
         )
     }
 
@@ -76,7 +73,7 @@ class OparlPersonController(
     fun get(
         @PathVariable bodyId: UUID,
         @PathVariable personId: UUID,
-    ): ResponseEntity<OparlPersonDto> {
+    ): OparlPersonDto {
         val person =
             resolvedPersonRepository
                 .findByIdAndBodyId(personId, bodyId)
@@ -87,6 +84,6 @@ class OparlPersonController(
                     )
                 }
 
-        return ResponseEntity.ok(personMapper.toDto(person))
+        return personMapper.toDto(person)
     }
 }

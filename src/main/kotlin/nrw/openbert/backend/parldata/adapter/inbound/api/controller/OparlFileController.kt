@@ -26,7 +26,6 @@ import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
 import org.springframework.http.HttpStatusCode
 import org.springframework.http.MediaType
-import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
@@ -59,7 +58,7 @@ class OparlFileController(
     fun list(
         @PathVariable bodyId: UUID,
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlListDto<OparlFileDto>> {
+    ): OparlListDto<OparlFileDto> {
         if (!resolvedBodyRepository.existsById(bodyId)) {
             throw ResponseStatusException(HttpStatus.NOT_FOUND, "Body $bodyId does not exist.")
         }
@@ -69,17 +68,15 @@ class OparlFileController(
                 .findAll(pagination.toListSpecification(bodyId = bodyId), pagination.toSpringPageRequest())
                 .map(fileMapper::toDto)
 
-        return ResponseEntity.ok(
-            OparlListDto(
-                id = urlGenerator.file.list(bodyId, pagination),
-                data = files.toList(),
-                pagination = listPaginationMapper.toDto(files),
-                links =
-                    listLinksMapper.toDto(
-                        files,
-                        { page -> urlGenerator.file.list(bodyId, pagination.copy(page = page)) },
-                    ),
-            ),
+        return OparlListDto(
+            id = urlGenerator.file.list(bodyId, pagination),
+            data = files.toList(),
+            pagination = listPaginationMapper.toDto(files),
+            links =
+                listLinksMapper.toDto(
+                    files,
+                    { page -> urlGenerator.file.list(bodyId, pagination.copy(page = page)) },
+                ),
         )
     }
 
@@ -88,7 +85,7 @@ class OparlFileController(
     fun get(
         @PathVariable bodyId: UUID,
         @PathVariable fileId: UUID,
-    ): ResponseEntity<OparlFileDto> {
+    ): OparlFileDto {
         val file =
             resolvedFileRepository
                 .findByIdAndBodyId(fileId, bodyId)
@@ -99,7 +96,7 @@ class OparlFileController(
                     )
                 }
 
-        return ResponseEntity.ok(fileMapper.toDto(file))
+        return fileMapper.toDto(file)
     }
 
     @NotFoundProblem

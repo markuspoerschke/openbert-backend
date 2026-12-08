@@ -16,7 +16,6 @@ import nrw.openbert.backend.parldata.adapter.inbound.api.urlGenerator.OparlUrlGe
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedBodyRepository
 import org.springdoc.core.annotations.ParameterObject
 import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
@@ -43,23 +42,21 @@ class OparlBodyController(
     @GetMapping("oparl/v1.1/body")
     fun list(
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlListDto<OparlBodyDto>> {
+    ): OparlListDto<OparlBodyDto> {
         val bodies =
             resolvedBodyRepository
                 .findAll(pagination.toListSpecification(), pagination.toSpringPageRequest())
                 .map(bodyMapper::toDto)
 
-        return ResponseEntity.ok(
-            OparlListDto(
-                id = urlGenerator.bodyList(pagination),
-                data = bodies.toList(),
-                pagination = listPaginationMapper.toDto(bodies),
-                links =
-                    listLinksMapper.toDto(
-                        bodies,
-                        { page -> urlGenerator.bodyList(pagination.copy(page = page)) },
-                    ),
-            ),
+        return OparlListDto(
+            id = urlGenerator.bodyList(pagination),
+            data = bodies.toList(),
+            pagination = listPaginationMapper.toDto(bodies),
+            links =
+                listLinksMapper.toDto(
+                    bodies,
+                    { page -> urlGenerator.bodyList(pagination.copy(page = page)) },
+                ),
         )
     }
 
@@ -67,12 +64,12 @@ class OparlBodyController(
     @GetMapping("oparl/v1.1/body/{id}")
     fun get(
         @PathVariable id: UUID,
-    ): ResponseEntity<OparlBodyDto> {
+    ): OparlBodyDto {
         val resolvedBody =
             resolvedBodyRepository
                 .findById(id)
                 .orElseThrow { ResponseStatusException(HttpStatus.NOT_FOUND, "Body xxx with id '$id' not found") }
 
-        return ResponseEntity.ok(bodyMapper.toDto(resolvedBody))
+        return bodyMapper.toDto(resolvedBody)
     }
 }
