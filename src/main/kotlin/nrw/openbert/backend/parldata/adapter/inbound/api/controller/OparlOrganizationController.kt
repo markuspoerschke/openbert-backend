@@ -23,7 +23,6 @@ import nrw.openbert.backend.parldata.application.port.outbound.repository.Resolv
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedOrganizationRepository
 import org.springdoc.core.annotations.ParameterObject
 import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
@@ -57,7 +56,7 @@ class OparlOrganizationController(
     fun list(
         @PathVariable bodyId: UUID,
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlListDto<OparlOrganizationDto>> {
+    ): OparlListDto<OparlOrganizationDto> {
         if (!resolvedBodyRepository.existsById(bodyId)) {
             throw ResponseStatusException(HttpStatus.NOT_FOUND, "Body $bodyId does not exist.")
         }
@@ -67,17 +66,15 @@ class OparlOrganizationController(
                 .findAll(pagination.toListSpecification(bodyId = bodyId), pagination.toSpringPageRequest())
                 .map(organizationMapper::toDto)
 
-        return ResponseEntity.ok(
-            OparlListDto(
-                id = urlGenerator.organization.list(bodyId, pagination),
-                data = organizations.toList(),
-                pagination = listPaginationMapper.toDto(organizations),
-                links =
-                    listLinksMapper.toDto(
-                        organizations,
-                        { page -> urlGenerator.organization.list(bodyId, pagination.copy(page = page)) },
-                    ),
-            ),
+        return OparlListDto(
+            id = urlGenerator.organization.list(bodyId, pagination),
+            data = organizations.toList(),
+            pagination = listPaginationMapper.toDto(organizations),
+            links =
+                listLinksMapper.toDto(
+                    organizations,
+                    { page -> urlGenerator.organization.list(bodyId, pagination.copy(page = page)) },
+                ),
         )
     }
 
@@ -86,7 +83,7 @@ class OparlOrganizationController(
     fun get(
         @PathVariable bodyId: UUID,
         @PathVariable organizationId: UUID,
-    ): ResponseEntity<OparlOrganizationDto> {
+    ): OparlOrganizationDto {
         val organization =
             resolvedOrganizationRepository
                 .findByIdAndBodyId(organizationId, bodyId)
@@ -97,7 +94,7 @@ class OparlOrganizationController(
                     )
                 }
 
-        return ResponseEntity.ok(organizationMapper.toDto(organization))
+        return organizationMapper.toDto(organization)
     }
 
     @BadRequestProblem
@@ -107,7 +104,7 @@ class OparlOrganizationController(
         @PathVariable bodyId: UUID,
         @PathVariable organizationId: UUID,
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlListDto<OparlMeetingDto>> {
+    ): OparlListDto<OparlMeetingDto> {
         if (!resolvedOrganizationRepository.findByIdAndBodyId(organizationId, bodyId).isPresent) {
             throw ResponseStatusException(
                 HttpStatus.NOT_FOUND,
@@ -122,19 +119,17 @@ class OparlOrganizationController(
                     pagination.toSpringPageRequest(),
                 ).map(meetingMapper::toDto)
 
-        return ResponseEntity.ok(
-            OparlListDto(
-                id = urlGenerator.organizationMeetingList(bodyId, organizationId, pagination),
-                data = meetings.toList(),
-                pagination = listPaginationMapper.toDto(meetings),
-                links =
-                    listLinksMapper.toDto(
-                        meetings,
-                        { page ->
-                            urlGenerator.organizationMeetingList(bodyId, organizationId, pagination.copy(page = page))
-                        },
-                    ),
-            ),
+        return OparlListDto(
+            id = urlGenerator.organizationMeetingList(bodyId, organizationId, pagination),
+            data = meetings.toList(),
+            pagination = listPaginationMapper.toDto(meetings),
+            links =
+                listLinksMapper.toDto(
+                    meetings,
+                    { page ->
+                        urlGenerator.organizationMeetingList(bodyId, organizationId, pagination.copy(page = page))
+                    },
+                ),
         )
     }
 
@@ -145,7 +140,7 @@ class OparlOrganizationController(
         @PathVariable bodyId: UUID,
         @PathVariable organizationId: UUID,
         @ParameterObject @Valid pagination: OparlPaginationRequestDto,
-    ): ResponseEntity<OparlListDto<OparlConsultationDto>> {
+    ): OparlListDto<OparlConsultationDto> {
         if (!resolvedOrganizationRepository.findByIdAndBodyId(organizationId, bodyId).isPresent) {
             throw ResponseStatusException(
                 HttpStatus.NOT_FOUND,
@@ -160,28 +155,26 @@ class OparlOrganizationController(
                     pagination.toSpringPageRequest(),
                 ).map(consultationMapper::toDto)
 
-        return ResponseEntity.ok(
-            OparlListDto(
-                id =
-                    urlGenerator.organizationConsultationList(
-                        bodyId,
-                        organizationId,
-                        pagination,
-                    ),
-                data = consultations.toList(),
-                pagination = listPaginationMapper.toDto(consultations),
-                links =
-                    listLinksMapper.toDto(
-                        consultations,
-                        { page ->
-                            urlGenerator.organizationConsultationList(
-                                bodyId,
-                                organizationId,
-                                pagination.copy(page = page),
-                            )
-                        },
-                    ),
-            ),
+        return OparlListDto(
+            id =
+                urlGenerator.organizationConsultationList(
+                    bodyId,
+                    organizationId,
+                    pagination,
+                ),
+            data = consultations.toList(),
+            pagination = listPaginationMapper.toDto(consultations),
+            links =
+                listLinksMapper.toDto(
+                    consultations,
+                    { page ->
+                        urlGenerator.organizationConsultationList(
+                            bodyId,
+                            organizationId,
+                            pagination.copy(page = page),
+                        )
+                    },
+                ),
         )
     }
 }
