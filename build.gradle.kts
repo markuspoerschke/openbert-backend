@@ -79,7 +79,7 @@ dependencies {
     implementation("org.springframework.ai:spring-ai-starter-mcp-server-webmvc:2.1.0")
     implementation("io.sentry:sentry-spring-boot-4:8.66.0")
     implementation("org.springframework.security:spring-security-crypto")
-    runtimeOnly("io.micrometer:micrometer-registry-prometheus")
+    runtimeOnly("io.micrometer:micrometer-registry-otlp")
 }
 
 kotlin {
