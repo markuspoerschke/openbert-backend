@@ -23,6 +23,7 @@ import nrw.openbert.backend.parldata.domain.entity.raw.RawMeeting
 import nrw.openbert.backend.parldata.domain.entity.raw.RawMembership
 import nrw.openbert.backend.parldata.domain.entity.raw.RawPaper
 import nrw.openbert.backend.parldata.domain.entity.raw.RawPerson
+import nrw.openbert.backend.parldata.domain.valueObject.OparlUrl
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
@@ -80,6 +81,22 @@ class RemainingResolversPersistenceTest(
 
         val resolvedConsultation = assertNotNull(consultationRepository.findByResource(consultation.resource))
         assertEquals(1, resolvedConsultation.organizations.size)
+    }
+
+    @Test
+    fun `persists file URLs longer than 255 characters`() {
+        val raw = entityManager.find(RawFile::class.java, UUID.fromString("70000000-0000-4000-8000-000000000002"))
+        val accessUrl = OparlUrl("https://files.example.org/${"a".repeat(300)}")
+        raw.accessUrl = accessUrl
+
+        entityManager.flush()
+        resolve(RawFile::class.java, raw.id.toString())
+        entityManager.flush()
+        entityManager.clear()
+
+        val persistedRaw = entityManager.find(RawFile::class.java, raw.id)
+        assertEquals(accessUrl, persistedRaw.accessUrl)
+        assertEquals(accessUrl, fileRepository.findByResource(persistedRaw.resource)?.accessUrl)
     }
 
     @Test

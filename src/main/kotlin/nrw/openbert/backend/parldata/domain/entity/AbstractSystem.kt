@@ -16,7 +16,7 @@ abstract class AbstractSystem(
     @Column(columnDefinition = "text[]")
     var otherOparlVersions: MutableList<String> = mutableListOf()
 
-    @Column
+    @Column(length = OparlUrl.MAX_LENGTH)
     var license: OparlUrl? = null
 
     @Column
@@ -28,13 +28,13 @@ abstract class AbstractSystem(
     @Column
     var contactName: String? = null
 
-    @Column
+    @Column(length = OparlUrl.MAX_LENGTH)
     var website: OparlUrl? = null
 
-    @Column
+    @Column(length = OparlUrl.MAX_LENGTH)
     var vendor: OparlUrl? = null
 
-    @Column
+    @Column(length = OparlUrl.MAX_LENGTH)
     var product: OparlUrl? = null
 
     @Column
