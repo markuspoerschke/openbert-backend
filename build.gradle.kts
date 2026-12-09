@@ -79,8 +79,8 @@ dependencies {
     implementation("org.springframework.ai:spring-ai-starter-mcp-server-webmvc:2.1.0")
     implementation("io.sentry:sentry-spring-boot-4:8.66.0")
     implementation("org.springframework.security:spring-security-crypto:7.2.0")
-    runtimeOnly("io.micrometer:micrometer-registry-otlp:1.16.5")
-    runtimeOnly("org.springframework.boot:spring-boot-opentelemetry:4.1.2")
+    runtimeOnly("io.micrometer:micrometer-registry-otlp")
+    runtimeOnly("org.springframework.boot:spring-boot-opentelemetry")
 }
 
 kotlin {
