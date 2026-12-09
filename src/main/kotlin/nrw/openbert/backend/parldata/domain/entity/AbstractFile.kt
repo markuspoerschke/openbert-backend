@@ -35,16 +35,16 @@ abstract class AbstractFile(
     @Column(columnDefinition = "TEXT")
     var text: String? = null
 
-    @Column
+    @Column(length = OparlUrl.MAX_LENGTH)
     var accessUrl: OparlUrl? = null
 
-    @Column
+    @Column(length = OparlUrl.MAX_LENGTH)
     var downloadUrl: OparlUrl? = null
 
-    @Column
+    @Column(length = OparlUrl.MAX_LENGTH)
     var externalServiceUrl: OparlUrl? = null
 
-    @Column
+    @Column(length = OparlUrl.MAX_LENGTH)
     var fileLicense: OparlUrl? = null
 
     @Column

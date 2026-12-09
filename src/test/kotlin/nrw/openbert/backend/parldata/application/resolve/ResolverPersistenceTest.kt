@@ -45,21 +45,38 @@ class ResolverPersistenceTest(
 ) {
     @Test
     fun `resolves a system`() {
+        val longUrl = OparlUrl("https://example.org/${"a".repeat(300)}")
         val raw =
             rawSystemRepository.save(
                 RawSystem(resource("system/source")).apply {
                     name = "Source system"
                     oparlVersion = "https://schema.oparl.org/1.1/"
+                    license = longUrl
+                    website = longUrl
+                    vendor = longUrl
+                    product = longUrl
                 },
             )
         val target = targetRepository.save(ResolveTarget.create(raw).enqueue())
 
         resolver.run(target.id)
 
+        entityManager.flush()
+        entityManager.clear()
+
+        val persistedRaw = rawSystemRepository.findById(raw.id).orElseThrow()
         val resolved = resolvedSystemRepository.findByResource(raw.resource)
         assertNotNull(resolved)
         assertEquals("Source system", resolved.name)
         assertEquals(raw.resource, resolved.resource)
+        assertEquals(longUrl, persistedRaw.license)
+        assertEquals(longUrl, persistedRaw.website)
+        assertEquals(longUrl, persistedRaw.vendor)
+        assertEquals(longUrl, persistedRaw.product)
+        assertEquals(longUrl, resolved.license)
+        assertEquals(longUrl, resolved.website)
+        assertEquals(longUrl, resolved.vendor)
+        assertEquals(longUrl, resolved.product)
         assertResolved(target.id)
     }
 
@@ -86,14 +103,22 @@ class ResolverPersistenceTest(
             rawOrganizationRepository
                 .findById(UUID.fromString("10000000-0000-4000-8000-000000000002"))
                 .orElseThrow()
+        val longUrl = OparlUrl("https://example.org/${"a".repeat(300)}")
+        raw.website = longUrl
         val target = targetRepository.save(ResolveTarget.create(raw).enqueue())
 
         resolver.run(target.id)
 
+        entityManager.flush()
+        entityManager.clear()
+
+        val persistedRaw = rawOrganizationRepository.findById(raw.id).orElseThrow()
         val resolved = resolvedOrganizationRepository.findByResource(raw.resource)
         assertNotNull(resolved)
         assertEquals(UUID.fromString("903c26aa-dc8f-4d34-afd6-afdc5040dbd3"), resolved.body.id)
         assertEquals(raw.resource, resolved.resource)
+        assertEquals(longUrl, persistedRaw.website)
+        assertEquals(longUrl, resolved.website)
         assertResolved(target.id)
     }
 

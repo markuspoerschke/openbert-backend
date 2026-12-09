@@ -32,7 +32,7 @@ abstract class AbstractOrganization(
     @Column
     var endDate: Date? = null
 
-    @Column
+    @Column(length = OparlUrl.MAX_LENGTH)
     var website: OparlUrl? = null
 
     @Column
