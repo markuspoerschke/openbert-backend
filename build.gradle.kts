@@ -6,7 +6,7 @@ plugins {
     id("org.asciidoctor.jvm.convert") version "4.0.5"
     kotlin("plugin.jpa") version "2.4.21"
     id("dev.detekt") version "2.0.0-alpha.6"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
 }
 
 group = "nrw.openbert"
