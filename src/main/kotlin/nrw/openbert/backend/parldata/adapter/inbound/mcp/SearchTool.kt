@@ -1,6 +1,6 @@
 package nrw.openbert.backend.parldata.adapter.inbound.mcp
 
-import nrw.openbert.backend.parldata.adapter.inbound.api.dto.OparlListPaginationDto
+import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlListPaginationDto
 import nrw.openbert.backend.parldata.adapter.inbound.api.mapper.OparlSearchResultMapper
 import nrw.openbert.backend.parldata.adapter.inbound.mcp.dto.McpSearchResultListDto
 import nrw.openbert.backend.parldata.application.port.inbound.OparlEntitySearchServiceInterface

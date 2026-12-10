@@ -1,0 +1,3 @@
+naming:
+  PackageNaming:
+    packagePattern: '[a-z]+(\.[a-z][A-Za-z0-9]*)*|nrw\.openbert\.backend\.parldata\.adapter\.inbound\.api\.(controller|dto)\.oparl\.v1_1'

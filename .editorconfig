@@ -7,3 +7,6 @@ insert_final_newline = true
 
 [*.{kt,kts}]
 max_line_length = 120
+
+[src/{main,test}/kotlin/**/inbound/api/{controller,dto}/oparl/v1_1/*.kt]
+ktlint_standard_package-name = disabled

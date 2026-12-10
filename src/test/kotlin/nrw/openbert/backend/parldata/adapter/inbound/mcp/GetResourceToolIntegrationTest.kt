@@ -1,7 +1,7 @@
 package nrw.openbert.backend.parldata.adapter.inbound.mcp
 
 import nrw.openbert.backend.TestcontainersConfiguration
-import nrw.openbert.backend.parldata.adapter.inbound.api.dto.OparlPersonDto
+import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlPersonDto
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue

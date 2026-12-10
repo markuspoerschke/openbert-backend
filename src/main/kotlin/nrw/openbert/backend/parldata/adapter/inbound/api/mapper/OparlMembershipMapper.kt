@@ -1,8 +1,7 @@
 package nrw.openbert.backend.parldata.adapter.inbound.api.mapper
 
-import nrw.openbert.backend.parldata.adapter.inbound.api.dto.OparlMembershipDto
+import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlMembershipDto
 import nrw.openbert.backend.parldata.adapter.inbound.api.urlGenerator.OparlUrlGenerator
-import nrw.openbert.backend.parldata.domain.entity.AbstractMembership
 import nrw.openbert.backend.parldata.domain.entity.resolved.ResolvedMembership
 import org.springframework.stereotype.Component
 import java.time.ZoneId
