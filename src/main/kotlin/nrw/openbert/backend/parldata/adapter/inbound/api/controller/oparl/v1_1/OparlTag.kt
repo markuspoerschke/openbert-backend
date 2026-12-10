@@ -7,9 +7,10 @@ import io.swagger.v3.oas.annotations.tags.Tag
 @Retention(AnnotationRetention.RUNTIME)
 @Tag(
     name = "Oparl",
-    externalDocs = ExternalDocumentation(
-        description = "Oparl Specs",
-        url = "https://oparl.org/spezifikation/online-ansicht/",
-    ),
+    externalDocs =
+        ExternalDocumentation(
+            description = "Oparl Specs",
+            url = "https://oparl.org/spezifikation/online-ansicht/",
+        ),
 )
-annotation class  OparlTag
+annotation class OparlTag

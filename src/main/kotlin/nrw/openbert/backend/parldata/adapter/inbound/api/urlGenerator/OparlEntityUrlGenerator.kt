@@ -34,12 +34,7 @@ internal fun paginatedList(
     request: OparlPaginationRequestDto,
     vararg pathVariables: Any,
 ): String {
-    val builder = MvcUriComponentsBuilder.fromMethodName(
-        controller,
-        methodName,
-        *pathVariables,
-        request,
-    )
+    val builder = MvcUriComponentsBuilder.fromMethodName(controller, methodName, *pathVariables, request)
 
     if (request.size != OparlPaginationRequestDto.PAGE_SIZE) {
         builder.queryParam("size", request.size)

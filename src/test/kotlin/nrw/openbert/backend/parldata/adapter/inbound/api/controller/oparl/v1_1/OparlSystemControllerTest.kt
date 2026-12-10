@@ -1,4 +1,4 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.controller
+package nrw.openbert.backend.parldata.adapter.inbound.api.controller.oparl.v1_1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
@@ -26,7 +26,7 @@ class OparlSystemControllerTest(
             .andExpect {
                 status { isOk() }
                 jsonPath("$.id") { value("https://example.org:8443/oparl/v1.1/system") }
-                jsonPath("$.body") { value("https://example.org:8443/oparl/v1.1/body?page=1") }
+                jsonPath("$.body") { value("https://example.org:8443/oparl/v1.1/body") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/System") }
             }
     }

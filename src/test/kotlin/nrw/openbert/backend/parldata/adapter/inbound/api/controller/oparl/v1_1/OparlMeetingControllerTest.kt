@@ -1,4 +1,4 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.controller
+package nrw.openbert.backend.parldata.adapter.inbound.api.controller.oparl.v1_1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
@@ -31,7 +31,7 @@ class OparlMeetingControllerTest(
             .get("$bodyUrl/meeting")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$bodyUrl/meeting?page=1") }
+                jsonPath("$.id") { value("$bodyUrl/meeting") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/List") }
                 jsonPath("$.data.length()") { value(1) }
                 jsonPath("$.data[0].id") { value(meetingUrl) }
@@ -61,9 +61,9 @@ class OparlMeetingControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/meeting?page=1") }
-                jsonPath("$.links.self") { value("$bodyUrl/meeting?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/meeting?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/meeting") }
+                jsonPath("$.links.self") { value("$bodyUrl/meeting") }
+                jsonPath("$.links.last") { value("$bodyUrl/meeting") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -81,10 +81,10 @@ class OparlMeetingControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/meeting?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/meeting") }
                 jsonPath("$.links.self") { value("$bodyUrl/meeting?page=2") }
-                jsonPath("$.links.prev") { value("$bodyUrl/meeting?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/meeting?page=1") }
+                jsonPath("$.links.prev") { value("$bodyUrl/meeting") }
+                jsonPath("$.links.last") { value("$bodyUrl/meeting") }
                 jsonPath("$.links.next") { doesNotExist() }
             }
     }

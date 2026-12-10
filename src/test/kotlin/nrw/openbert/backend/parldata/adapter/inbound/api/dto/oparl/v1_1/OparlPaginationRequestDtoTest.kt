@@ -1,7 +1,6 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.dto
+package nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1
 
 import jakarta.validation.Validation
-import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlPaginationRequestDto
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test

@@ -1,4 +1,4 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.controller
+package nrw.openbert.backend.parldata.adapter.inbound.api.controller.oparl.v1_1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import nrw.openbert.backend.parldata.adapter.outbound.client.oparl.OparlFileContentClient
@@ -67,7 +67,7 @@ class OparlFileControllerTest(
             .get("$bodyUrl/file")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$bodyUrl/file?page=1") }
+                jsonPath("$.id") { value("$bodyUrl/file") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/List") }
                 jsonPath("$.data.length()") { value(1) }
                 jsonPath("$.data[0].id") { value(fileUrl) }
@@ -102,9 +102,9 @@ class OparlFileControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/file?page=1") }
-                jsonPath("$.links.self") { value("$bodyUrl/file?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/file?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/file") }
+                jsonPath("$.links.self") { value("$bodyUrl/file") }
+                jsonPath("$.links.last") { value("$bodyUrl/file") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -122,10 +122,10 @@ class OparlFileControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/file?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/file") }
                 jsonPath("$.links.self") { value("$bodyUrl/file?page=2") }
-                jsonPath("$.links.prev") { value("$bodyUrl/file?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/file?page=1") }
+                jsonPath("$.links.prev") { value("$bodyUrl/file") }
+                jsonPath("$.links.last") { value("$bodyUrl/file") }
                 jsonPath("$.links.next") { doesNotExist() }
             }
     }
@@ -469,7 +469,7 @@ class OparlFileControllerTest(
                 jsonPath("$.data[0].id") { value("$secondBodyUrl/file/66666666-6666-4666-a666-666666666666") }
                 jsonPath("$.data[0].deleted") { value(true) }
                 jsonPath("$.links.self") {
-                    value("$secondBodyUrl/file?page=1&modified_since=2026-07-22T00:00:00Z")
+                    value("$secondBodyUrl/file?modified_since=2026-07-22T00:00:00Z")
                 }
             }
     }

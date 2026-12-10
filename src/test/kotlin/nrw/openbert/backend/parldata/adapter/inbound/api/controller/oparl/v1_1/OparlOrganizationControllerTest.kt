@@ -1,4 +1,4 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.controller
+package nrw.openbert.backend.parldata.adapter.inbound.api.controller.oparl.v1_1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
@@ -23,7 +23,7 @@ class OparlOrganizationControllerTest(
             .get("$bodyUrl/organization?sort=id,asc")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$bodyUrl/organization?page=1&sort=id,asc") }
+                jsonPath("$.id") { value("$bodyUrl/organization?sort=id,asc") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/List") }
                 jsonPath("$.data.length()") { value(2) }
                 jsonPath("$.data[0].id") { value("$bodyUrl/organization/9f7d37f9-cd93-4b11-a868-19a6c1e39318") }
@@ -45,21 +45,21 @@ class OparlOrganizationControllerTest(
                 }
                 jsonPath("$.data[0].meeting") {
                     value(
-                        "$bodyUrl/organization/9f7d37f9-cd93-4b11-a868-19a6c1e39318/meeting?page=1",
+                        "$bodyUrl/organization/9f7d37f9-cd93-4b11-a868-19a6c1e39318/meeting",
                     )
                 }
                 jsonPath("$.data[0].consultation") {
                     value(
-                        "$bodyUrl/organization/9f7d37f9-cd93-4b11-a868-19a6c1e39318/consultation?page=1",
+                        "$bodyUrl/organization/9f7d37f9-cd93-4b11-a868-19a6c1e39318/consultation",
                     )
                 }
                 jsonPath("$.pagination.currentPage") { value(1) }
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(2) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/organization?page=1&sort=id,asc") }
-                jsonPath("$.links.self") { value("$bodyUrl/organization?page=1&sort=id,asc") }
-                jsonPath("$.links.last") { value("$bodyUrl/organization?page=1&sort=id,asc") }
+                jsonPath("$.links.first") { value("$bodyUrl/organization?sort=id,asc") }
+                jsonPath("$.links.self") { value("$bodyUrl/organization?sort=id,asc") }
+                jsonPath("$.links.last") { value("$bodyUrl/organization?sort=id,asc") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -77,10 +77,10 @@ class OparlOrganizationControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(2) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/organization?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/organization") }
                 jsonPath("$.links.self") { value("$bodyUrl/organization?page=2") }
-                jsonPath("$.links.prev") { value("$bodyUrl/organization?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/organization?page=1") }
+                jsonPath("$.links.prev") { value("$bodyUrl/organization") }
+                jsonPath("$.links.last") { value("$bodyUrl/organization") }
                 jsonPath("$.links.next") { doesNotExist() }
             }
     }
@@ -113,12 +113,12 @@ class OparlOrganizationControllerTest(
                 jsonPath("$.membership.length()") { value(1) }
                 jsonPath("$.meeting") {
                     value(
-                        "$bodyUrl/organization/9f7d37f9-cd93-4b11-a868-19a6c1e39318/meeting?page=1",
+                        "$bodyUrl/organization/9f7d37f9-cd93-4b11-a868-19a6c1e39318/meeting",
                     )
                 }
                 jsonPath("$.consultation") {
                     value(
-                        "$bodyUrl/organization/9f7d37f9-cd93-4b11-a868-19a6c1e39318/consultation?page=1",
+                        "$bodyUrl/organization/9f7d37f9-cd93-4b11-a868-19a6c1e39318/consultation",
                     )
                 }
             }

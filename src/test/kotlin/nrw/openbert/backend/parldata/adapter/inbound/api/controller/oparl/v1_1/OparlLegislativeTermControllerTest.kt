@@ -1,4 +1,4 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.controller
+package nrw.openbert.backend.parldata.adapter.inbound.api.controller.oparl.v1_1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
@@ -23,7 +23,7 @@ class OparlLegislativeTermControllerTest(
             .get("$bodyUrl/legislativeterm")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$bodyUrl/legislativeterm?page=1") }
+                jsonPath("$.id") { value("$bodyUrl/legislativeterm") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/List") }
                 jsonPath("$.data.length()") { value(1) }
                 jsonPath("$.data[0].id") { value("$bodyUrl/legislativeterm/20ae1f2f-991a-4ea1-a546-27869c8c542a") }
@@ -39,9 +39,9 @@ class OparlLegislativeTermControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/legislativeterm?page=1") }
-                jsonPath("$.links.self") { value("$bodyUrl/legislativeterm?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/legislativeterm?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/legislativeterm") }
+                jsonPath("$.links.self") { value("$bodyUrl/legislativeterm") }
+                jsonPath("$.links.last") { value("$bodyUrl/legislativeterm") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -59,10 +59,10 @@ class OparlLegislativeTermControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/legislativeterm?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/legislativeterm") }
                 jsonPath("$.links.self") { value("$bodyUrl/legislativeterm?page=2") }
-                jsonPath("$.links.prev") { value("$bodyUrl/legislativeterm?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/legislativeterm?page=1") }
+                jsonPath("$.links.prev") { value("$bodyUrl/legislativeterm") }
+                jsonPath("$.links.last") { value("$bodyUrl/legislativeterm") }
                 jsonPath("$.links.next") { doesNotExist() }
             }
     }

@@ -1,4 +1,4 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.controller
+package nrw.openbert.backend.parldata.adapter.inbound.api.controller.oparl.v1_1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
@@ -27,7 +27,7 @@ class OparlPaperControllerTest(
             .get("$bodyUrl/paper")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$bodyUrl/paper?page=1") }
+                jsonPath("$.id") { value("$bodyUrl/paper") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/List") }
                 jsonPath("$.data.length()") { value(1) }
                 jsonPath("$.data[0].id") { value(paperUrl) }
@@ -53,9 +53,9 @@ class OparlPaperControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/paper?page=1") }
-                jsonPath("$.links.self") { value("$bodyUrl/paper?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/paper?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/paper") }
+                jsonPath("$.links.self") { value("$bodyUrl/paper") }
+                jsonPath("$.links.last") { value("$bodyUrl/paper") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -73,10 +73,10 @@ class OparlPaperControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/paper?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/paper") }
                 jsonPath("$.links.self") { value("$bodyUrl/paper?page=2") }
-                jsonPath("$.links.prev") { value("$bodyUrl/paper?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/paper?page=1") }
+                jsonPath("$.links.prev") { value("$bodyUrl/paper") }
+                jsonPath("$.links.last") { value("$bodyUrl/paper") }
                 jsonPath("$.links.next") { doesNotExist() }
             }
     }
@@ -102,11 +102,11 @@ class OparlPaperControllerTest(
             .get("$bodyUrl/paper?page=1&size=10")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$bodyUrl/paper?page=1&size=10") }
+                jsonPath("$.id") { value("$bodyUrl/paper?size=10") }
                 jsonPath("$.pagination.elementsPerPage") { value(10) }
-                jsonPath("$.links.first") { value("$bodyUrl/paper?page=1&size=10") }
-                jsonPath("$.links.self") { value("$bodyUrl/paper?page=1&size=10") }
-                jsonPath("$.links.last") { value("$bodyUrl/paper?page=1&size=10") }
+                jsonPath("$.links.first") { value("$bodyUrl/paper?size=10") }
+                jsonPath("$.links.self") { value("$bodyUrl/paper?size=10") }
+                jsonPath("$.links.last") { value("$bodyUrl/paper?size=10") }
                 jsonPath("$.data.length()") { value(1) }
             }
     }
@@ -201,10 +201,10 @@ class OparlPaperControllerTest(
                 status { isOk() }
                 jsonPath("$.data.length()") { value(1) }
                 jsonPath("$.pagination.totalElements") { value(1) }
-                jsonPath("$.id") { value("$bodyUrl/paper?page=1&modified_since=2026-07-22T00:00:00Z") }
-                jsonPath("$.links.self") { value("$bodyUrl/paper?page=1&modified_since=2026-07-22T00:00:00Z") }
-                jsonPath("$.links.first") { value("$bodyUrl/paper?page=1&modified_since=2026-07-22T00:00:00Z") }
-                jsonPath("$.links.last") { value("$bodyUrl/paper?page=1&modified_since=2026-07-22T00:00:00Z") }
+                jsonPath("$.id") { value("$bodyUrl/paper?modified_since=2026-07-22T00:00:00Z") }
+                jsonPath("$.links.self") { value("$bodyUrl/paper?modified_since=2026-07-22T00:00:00Z") }
+                jsonPath("$.links.first") { value("$bodyUrl/paper?modified_since=2026-07-22T00:00:00Z") }
+                jsonPath("$.links.last") { value("$bodyUrl/paper?modified_since=2026-07-22T00:00:00Z") }
             }
 
         mockMvc
@@ -213,7 +213,7 @@ class OparlPaperControllerTest(
                 status { isOk() }
                 jsonPath("$.data.length()") { value(0) }
                 jsonPath("$.pagination.totalElements") { value(0) }
-                jsonPath("$.links.self") { value("$bodyUrl/paper?page=1&modified_since=2026-07-23T00:00:00Z") }
+                jsonPath("$.links.self") { value("$bodyUrl/paper?modified_since=2026-07-23T00:00:00Z") }
             }
     }
 
@@ -235,7 +235,7 @@ class OparlPaperControllerTest(
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.links.self") {
                     value(
-                        "$bodyUrl/paper?page=1&created_since=2026-07-01T00:00:00Z" +
+                        "$bodyUrl/paper?created_since=2026-07-01T00:00:00Z" +
                             "&modified_until=2026-07-23T00:00:00Z",
                     )
                 }
@@ -250,7 +250,7 @@ class OparlPaperControllerTest(
                 status { isOk() }
                 jsonPath("$.data.length()") { value(1) }
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
-                jsonPath("$.links.self") { value("$bodyUrl/paper?page=1") }
+                jsonPath("$.links.self") { value("$bodyUrl/paper") }
             }
     }
 }

@@ -1,4 +1,4 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.controller
+package nrw.openbert.backend.parldata.adapter.inbound.api.controller.oparl.v1_1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
@@ -31,7 +31,7 @@ class OparlConsultationControllerTest(
             .get("$bodyUrl/consultation")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$bodyUrl/consultation?page=1") }
+                jsonPath("$.id") { value("$bodyUrl/consultation") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/List") }
                 jsonPath("$.data.length()") { value(1) }
                 jsonPath("$.data[0].id") { value(consultationUrl) }
@@ -54,9 +54,9 @@ class OparlConsultationControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/consultation?page=1") }
-                jsonPath("$.links.self") { value("$bodyUrl/consultation?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/consultation?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/consultation") }
+                jsonPath("$.links.self") { value("$bodyUrl/consultation") }
+                jsonPath("$.links.last") { value("$bodyUrl/consultation") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -74,10 +74,10 @@ class OparlConsultationControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/consultation?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/consultation") }
                 jsonPath("$.links.self") { value("$bodyUrl/consultation?page=2") }
-                jsonPath("$.links.prev") { value("$bodyUrl/consultation?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/consultation?page=1") }
+                jsonPath("$.links.prev") { value("$bodyUrl/consultation") }
+                jsonPath("$.links.last") { value("$bodyUrl/consultation") }
                 jsonPath("$.links.next") { doesNotExist() }
             }
     }

@@ -1,4 +1,4 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.controller
+package nrw.openbert.backend.parldata.adapter.inbound.api.controller.oparl.v1_1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
@@ -23,7 +23,7 @@ class OparlMembershipControllerTest(
             .get("$bodyUrl/membership")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$bodyUrl/membership?page=1") }
+                jsonPath("$.id") { value("$bodyUrl/membership") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/List") }
                 jsonPath("$.data.length()") { value(1) }
                 jsonPath("$.data[0].id") { value("$bodyUrl/membership/47fdc541-cf5b-4e45-9bd4-46c8dcca9f34") }
@@ -46,9 +46,9 @@ class OparlMembershipControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/membership?page=1") }
-                jsonPath("$.links.self") { value("$bodyUrl/membership?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/membership?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/membership") }
+                jsonPath("$.links.self") { value("$bodyUrl/membership") }
+                jsonPath("$.links.last") { value("$bodyUrl/membership") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -66,10 +66,10 @@ class OparlMembershipControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/membership?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/membership") }
                 jsonPath("$.links.self") { value("$bodyUrl/membership?page=2") }
-                jsonPath("$.links.prev") { value("$bodyUrl/membership?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/membership?page=1") }
+                jsonPath("$.links.prev") { value("$bodyUrl/membership") }
+                jsonPath("$.links.last") { value("$bodyUrl/membership") }
                 jsonPath("$.links.next") { doesNotExist() }
             }
     }

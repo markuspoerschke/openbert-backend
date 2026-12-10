@@ -1,4 +1,4 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.controller
+package nrw.openbert.backend.parldata.adapter.inbound.api.controller.oparl.v1_1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
@@ -29,7 +29,7 @@ class OparlAgendaItemControllerTest(
             .get("$bodyUrl/agendaitem?sort=id,asc")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$bodyUrl/agendaitem?page=1&sort=id,asc") }
+                jsonPath("$.id") { value("$bodyUrl/agendaitem?sort=id,asc") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/List") }
                 jsonPath("$.data.length()") { value(2) }
                 jsonPath("$.data[1].id") { value(agendaItemUrl) }
@@ -65,9 +65,9 @@ class OparlAgendaItemControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(2) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/agendaitem?page=1&sort=id,asc") }
-                jsonPath("$.links.self") { value("$bodyUrl/agendaitem?page=1&sort=id,asc") }
-                jsonPath("$.links.last") { value("$bodyUrl/agendaitem?page=1&sort=id,asc") }
+                jsonPath("$.links.first") { value("$bodyUrl/agendaitem?sort=id,asc") }
+                jsonPath("$.links.self") { value("$bodyUrl/agendaitem?sort=id,asc") }
+                jsonPath("$.links.last") { value("$bodyUrl/agendaitem?sort=id,asc") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -85,10 +85,10 @@ class OparlAgendaItemControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(2) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$bodyUrl/agendaitem?page=1") }
+                jsonPath("$.links.first") { value("$bodyUrl/agendaitem") }
                 jsonPath("$.links.self") { value("$bodyUrl/agendaitem?page=2") }
-                jsonPath("$.links.prev") { value("$bodyUrl/agendaitem?page=1") }
-                jsonPath("$.links.last") { value("$bodyUrl/agendaitem?page=1") }
+                jsonPath("$.links.prev") { value("$bodyUrl/agendaitem") }
+                jsonPath("$.links.last") { value("$bodyUrl/agendaitem") }
                 jsonPath("$.links.next") { doesNotExist() }
             }
     }
@@ -179,7 +179,7 @@ class OparlAgendaItemControllerTest(
                 jsonPath("$.data[0].id") { value(agendaItemUrl) }
                 jsonPath("$.pagination.totalElements") { value(2) }
                 jsonPath("$.pagination.totalPages") { value(2) }
-                jsonPath("$.links.next") { value("$bodyUrl/agendaitem?page=2&size=1") }
+                jsonPath("$.links.next") { value("$bodyUrl/agendaitem?size=1&page=2") }
                 jsonPath("$.links.prev") { doesNotExist() }
             }
 
@@ -191,7 +191,7 @@ class OparlAgendaItemControllerTest(
                 jsonPath("$.data[0].id") { value("$bodyUrl/agendaitem/11111111-1111-4111-a111-111111111111") }
                 jsonPath("$.pagination.totalPages") { value(2) }
                 jsonPath("$.links.next") { doesNotExist() }
-                jsonPath("$.links.prev") { value("$bodyUrl/agendaitem?page=1&size=1") }
+                jsonPath("$.links.prev") { value("$bodyUrl/agendaitem?size=1") }
             }
     }
 

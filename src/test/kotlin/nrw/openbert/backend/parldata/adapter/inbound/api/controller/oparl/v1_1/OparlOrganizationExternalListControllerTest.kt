@@ -1,4 +1,4 @@
-package nrw.openbert.backend.parldata.adapter.inbound.api.controller
+package nrw.openbert.backend.parldata.adapter.inbound.api.controller.oparl.v1_1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
@@ -32,7 +32,7 @@ class OparlOrganizationExternalListControllerTest(
             .get("$organizationUrl/meeting")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$organizationUrl/meeting?page=1") }
+                jsonPath("$.id") { value("$organizationUrl/meeting") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/List") }
                 jsonPath("$.data.length()") { value(1) }
                 jsonPath("$.data[0].id") { value(meetingUrl) }
@@ -42,9 +42,9 @@ class OparlOrganizationExternalListControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$organizationUrl/meeting?page=1") }
-                jsonPath("$.links.self") { value("$organizationUrl/meeting?page=1") }
-                jsonPath("$.links.last") { value("$organizationUrl/meeting?page=1") }
+                jsonPath("$.links.first") { value("$organizationUrl/meeting") }
+                jsonPath("$.links.self") { value("$organizationUrl/meeting") }
+                jsonPath("$.links.last") { value("$organizationUrl/meeting") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -62,10 +62,10 @@ class OparlOrganizationExternalListControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$organizationUrl/meeting?page=1") }
+                jsonPath("$.links.first") { value("$organizationUrl/meeting") }
                 jsonPath("$.links.self") { value("$organizationUrl/meeting?page=2") }
-                jsonPath("$.links.prev") { value("$organizationUrl/meeting?page=1") }
-                jsonPath("$.links.last") { value("$organizationUrl/meeting?page=1") }
+                jsonPath("$.links.prev") { value("$organizationUrl/meeting") }
+                jsonPath("$.links.last") { value("$organizationUrl/meeting") }
                 jsonPath("$.links.next") { doesNotExist() }
             }
     }
@@ -79,15 +79,15 @@ class OparlOrganizationExternalListControllerTest(
             .get("$organizationWithoutMeetings/meeting")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$organizationWithoutMeetings/meeting?page=1") }
+                jsonPath("$.id") { value("$organizationWithoutMeetings/meeting") }
                 jsonPath("$.data.length()") { value(0) }
                 jsonPath("$.pagination.currentPage") { value(1) }
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(0) }
                 jsonPath("$.pagination.totalPages") { value(0) }
-                jsonPath("$.links.first") { value("$organizationWithoutMeetings/meeting?page=1") }
-                jsonPath("$.links.self") { value("$organizationWithoutMeetings/meeting?page=1") }
-                jsonPath("$.links.last") { value("$organizationWithoutMeetings/meeting?page=1") }
+                jsonPath("$.links.first") { value("$organizationWithoutMeetings/meeting") }
+                jsonPath("$.links.self") { value("$organizationWithoutMeetings/meeting") }
+                jsonPath("$.links.last") { value("$organizationWithoutMeetings/meeting") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -128,7 +128,7 @@ class OparlOrganizationExternalListControllerTest(
             .get("$organizationUrl/consultation")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$organizationUrl/consultation?page=1") }
+                jsonPath("$.id") { value("$organizationUrl/consultation") }
                 jsonPath("$.type") { value("https://schema.oparl.org/1.1/List") }
                 jsonPath("$.data.length()") { value(1) }
                 jsonPath("$.data[0].id") { value(consultationUrl) }
@@ -138,9 +138,9 @@ class OparlOrganizationExternalListControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$organizationUrl/consultation?page=1") }
-                jsonPath("$.links.self") { value("$organizationUrl/consultation?page=1") }
-                jsonPath("$.links.last") { value("$organizationUrl/consultation?page=1") }
+                jsonPath("$.links.first") { value("$organizationUrl/consultation") }
+                jsonPath("$.links.self") { value("$organizationUrl/consultation") }
+                jsonPath("$.links.last") { value("$organizationUrl/consultation") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -158,10 +158,10 @@ class OparlOrganizationExternalListControllerTest(
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(1) }
                 jsonPath("$.pagination.totalPages") { value(1) }
-                jsonPath("$.links.first") { value("$organizationUrl/consultation?page=1") }
+                jsonPath("$.links.first") { value("$organizationUrl/consultation") }
                 jsonPath("$.links.self") { value("$organizationUrl/consultation?page=2") }
-                jsonPath("$.links.prev") { value("$organizationUrl/consultation?page=1") }
-                jsonPath("$.links.last") { value("$organizationUrl/consultation?page=1") }
+                jsonPath("$.links.prev") { value("$organizationUrl/consultation") }
+                jsonPath("$.links.last") { value("$organizationUrl/consultation") }
                 jsonPath("$.links.next") { doesNotExist() }
             }
     }
@@ -175,15 +175,15 @@ class OparlOrganizationExternalListControllerTest(
             .get("$organizationWithoutConsultations/consultation")
             .andExpect {
                 status { isOk() }
-                jsonPath("$.id") { value("$organizationWithoutConsultations/consultation?page=1") }
+                jsonPath("$.id") { value("$organizationWithoutConsultations/consultation") }
                 jsonPath("$.data.length()") { value(0) }
                 jsonPath("$.pagination.currentPage") { value(1) }
                 jsonPath("$.pagination.elementsPerPage") { value(25) }
                 jsonPath("$.pagination.totalElements") { value(0) }
                 jsonPath("$.pagination.totalPages") { value(0) }
-                jsonPath("$.links.first") { value("$organizationWithoutConsultations/consultation?page=1") }
-                jsonPath("$.links.self") { value("$organizationWithoutConsultations/consultation?page=1") }
-                jsonPath("$.links.last") { value("$organizationWithoutConsultations/consultation?page=1") }
+                jsonPath("$.links.first") { value("$organizationWithoutConsultations/consultation") }
+                jsonPath("$.links.self") { value("$organizationWithoutConsultations/consultation") }
+                jsonPath("$.links.last") { value("$organizationWithoutConsultations/consultation") }
                 jsonPath("$.links.prev") { doesNotExist() }
                 jsonPath("$.links.next") { doesNotExist() }
             }
@@ -257,7 +257,7 @@ class OparlOrganizationExternalListControllerTest(
                 jsonPath("$.data.length()") { value(0) }
                 jsonPath("$.pagination.totalElements") { value(0) }
                 jsonPath("$.links.self") {
-                    value("$organizationUrl/meeting?page=1&modified_since=2026-07-25T00:00:00Z")
+                    value("$organizationUrl/meeting?modified_since=2026-07-25T00:00:00Z")
                 }
             }
 

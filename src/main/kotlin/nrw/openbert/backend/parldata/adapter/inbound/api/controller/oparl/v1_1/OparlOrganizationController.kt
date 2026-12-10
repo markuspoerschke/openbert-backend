@@ -8,7 +8,11 @@ import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlOrg
 import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlPaginationRequestDto
 import nrw.openbert.backend.parldata.adapter.inbound.api.error.BadRequestProblem
 import nrw.openbert.backend.parldata.adapter.inbound.api.error.NotFoundProblem
-import nrw.openbert.backend.parldata.adapter.inbound.api.mapper.*
+import nrw.openbert.backend.parldata.adapter.inbound.api.mapper.OparlConsultationMapper
+import nrw.openbert.backend.parldata.adapter.inbound.api.mapper.OparlListLinksMapper
+import nrw.openbert.backend.parldata.adapter.inbound.api.mapper.OparlListPaginationMapper
+import nrw.openbert.backend.parldata.adapter.inbound.api.mapper.OparlMeetingMapper
+import nrw.openbert.backend.parldata.adapter.inbound.api.mapper.OparlOrganizationMapper
 import nrw.openbert.backend.parldata.adapter.inbound.api.specification.toListSpecification
 import nrw.openbert.backend.parldata.adapter.inbound.api.urlGenerator.OparlUrlGenerator
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedBodyRepository
@@ -21,7 +25,7 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.server.ResponseStatusException
-import java.util.*
+import java.util.UUID
 
 @OparlTag
 @RestController

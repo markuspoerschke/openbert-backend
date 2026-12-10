@@ -35,6 +35,11 @@ configurations.named("detekt") {
     }
 }
 
+detekt {
+    buildUponDefaultConfig = true
+    config.from("config/detekt.yml")
+}
+
 // Keep ktlint's compiler runtime independent of Spring's managed Kotlin version.
 configurations
     .matching { it.name.startsWith("ktlint") }

@@ -19,14 +19,18 @@ import nrw.openbert.backend.parldata.application.port.outbound.repository.Resolv
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedFileRepository
 import nrw.openbert.backend.parldata.domain.entity.resolved.ResolvedFile
 import org.springdoc.core.annotations.ParameterObject
-import org.springframework.http.*
+import org.springframework.http.ContentDisposition
+import org.springframework.http.HttpHeaders
+import org.springframework.http.HttpStatus
+import org.springframework.http.HttpStatusCode
+import org.springframework.http.MediaType
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.server.ResponseStatusException
 import java.io.IOException
 import java.nio.charset.StandardCharsets
-import java.util.*
+import java.util.UUID
 
 @OparlTag
 @RestController
