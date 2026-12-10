@@ -1,8 +1,7 @@
 package nrw.openbert.backend.parldata.adapter.inbound.api.mapper
 
-import nrw.openbert.backend.parldata.adapter.inbound.api.dto.OparlFileDto
+import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlFileDto
 import nrw.openbert.backend.parldata.adapter.inbound.api.urlGenerator.OparlUrlGenerator
-import nrw.openbert.backend.parldata.domain.entity.AbstractFile
 import nrw.openbert.backend.parldata.domain.entity.resolved.ResolvedFile
 import org.springframework.stereotype.Component
 import java.time.ZoneId

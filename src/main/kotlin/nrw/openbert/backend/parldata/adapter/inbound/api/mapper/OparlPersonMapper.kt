@@ -1,9 +1,8 @@
 package nrw.openbert.backend.parldata.adapter.inbound.api.mapper
 
-import nrw.openbert.backend.parldata.adapter.inbound.api.dto.OparlPersonDto
+import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlPersonDto
 import nrw.openbert.backend.parldata.adapter.inbound.api.urlGenerator.OparlUrlGenerator
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedMembershipRepository
-import nrw.openbert.backend.parldata.domain.entity.AbstractPerson
 import nrw.openbert.backend.parldata.domain.entity.resolved.ResolvedPerson
 import org.springframework.stereotype.Component
 

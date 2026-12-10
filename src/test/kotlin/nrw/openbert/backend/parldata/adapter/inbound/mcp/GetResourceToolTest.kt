@@ -1,6 +1,6 @@
 package nrw.openbert.backend.parldata.adapter.inbound.mcp
 
-import nrw.openbert.backend.parldata.adapter.inbound.api.dto.OparlBodyDto
+import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlBodyDto
 import nrw.openbert.backend.parldata.adapter.inbound.api.mapper.OparlSearchResultMapper
 import nrw.openbert.backend.parldata.domain.enums.OparlType
 import nrw.openbert.backend.parldata.domain.valueObject.OparlSearchReference

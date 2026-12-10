@@ -1,6 +1,6 @@
 package nrw.openbert.backend.parldata.adapter.inbound.api.urlGenerator
 
-import nrw.openbert.backend.parldata.adapter.inbound.api.dto.OparlPaginationRequestDto
+import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlPaginationRequestDto
 import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder
 import java.time.format.DateTimeFormatter
 import java.util.UUID
@@ -34,14 +34,21 @@ internal fun paginatedList(
     request: OparlPaginationRequestDto,
     vararg pathVariables: Any,
 ): String {
-    val builder =
-        MvcUriComponentsBuilder
-            .fromMethodName(controller, methodName, *pathVariables, request)
-            .queryParam("page", request.page)
+    val builder = MvcUriComponentsBuilder.fromMethodName(
+        controller,
+        methodName,
+        *pathVariables,
+        request,
+    )
 
     if (request.size != OparlPaginationRequestDto.PAGE_SIZE) {
         builder.queryParam("size", request.size)
     }
+
+    if (request.page != 1) {
+        builder.queryParam("page", request.page)
+    }
+
     request.sort?.let { builder.queryParam("sort", it) }
     request.createdSince?.let { builder.queryParam("created_since", DATE_TIME.format(it)) }
     request.createdUntil?.let { builder.queryParam("created_until", DATE_TIME.format(it)) }

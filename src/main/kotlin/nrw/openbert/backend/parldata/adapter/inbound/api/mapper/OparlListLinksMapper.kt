@@ -1,6 +1,6 @@
 package nrw.openbert.backend.parldata.adapter.inbound.api.mapper
 
-import nrw.openbert.backend.parldata.adapter.inbound.api.dto.OparlListLinksDto
+import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlListLinksDto
 import nrw.openbert.backend.parldata.domain.extension.numberOneBased
 import org.springframework.data.domain.Page
 import org.springframework.stereotype.Component

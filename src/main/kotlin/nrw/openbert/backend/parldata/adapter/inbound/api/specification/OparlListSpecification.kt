@@ -2,7 +2,7 @@ package nrw.openbert.backend.parldata.adapter.inbound.api.specification
 
 import jakarta.persistence.criteria.Join
 import jakarta.persistence.criteria.Predicate
-import nrw.openbert.backend.parldata.adapter.inbound.api.dto.OparlPaginationRequestDto
+import nrw.openbert.backend.parldata.adapter.inbound.api.dto.oparl.v1_1.OparlPaginationRequestDto
 import nrw.openbert.backend.parldata.domain.entity.AbstractOparlEntity
 import nrw.openbert.backend.parldata.domain.entity.resolved.ResolvedBody
 import nrw.openbert.backend.parldata.domain.entity.resolved.ResolvedOrganization
