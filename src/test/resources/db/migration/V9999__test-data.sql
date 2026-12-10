@@ -42,20 +42,20 @@ VALUES ('30000000-0000-4000-8000-000000000001', '9352fa21-68c6-4f4e-8832-08a0454
 -- OParl body
 INSERT INTO public.oparl_resolved_body (id, short_name, name, website, license, license_valid_since, oparl_since, ags,
                                         rgs, equivalent, contact_email, contact_name, classification, keyword, web,
-                                        system_id, url, created, modified, deleted)
+                                        system_id, url, created, modified, deleted, slug)
 VALUES ('903c26aa-dc8f-4d34-afd6-afdc5040dbd3', 'Neu Offenstadt', 'Neu Offenstadt – Stadtparlament',
         'https://neuoffenstadt.example.com', null, null, '1999-07-22 14:25:03.000000', null, null, '{}', null, null,
         null, '{}', null, '9352fa21-68c6-4f4e-8832-08a0454ff179', 'https://oparl-demo.example.org/oparl/v1.1/body/123',
-        '2026-07-22 14:30:55.000000', '2026-07-22 14:30:55.000000', false);
+        '2026-07-22 14:30:55.000000', '2026-07-22 14:30:55.000000', false, '903c26aa-dc8f-4d34-afd6-afdc5040dbd3');
 
 -- A second OParl body verifies that body-scoped resources cannot be retrieved through another body
 INSERT INTO public.oparl_resolved_body (id, short_name, name, website, license, license_valid_since, oparl_since, ags,
                                         rgs, equivalent, contact_email, contact_name, classification, keyword, web,
-                                        system_id, url, created, modified, deleted)
+                                        system_id, url, created, modified, deleted, slug)
 VALUES ('ffffffff-ffff-4fff-afff-ffffffffffff', 'Anderstadt', 'Anderstadt – Stadtparlament',
         'https://anderstadt.example.com', null, null, '1999-07-22 14:25:03.000000', null, null, '{}', null, null,
         null, '{}', null, '9352fa21-68c6-4f4e-8832-08a0454ff179', 'https://oparl-demo.example.org/oparl/v1.1/body/456',
-        '2026-07-22 14:30:55.000000', '2026-07-22 14:30:55.000000', false);
+        '2026-07-22 14:30:55.000000', '2026-07-22 14:30:55.000000', false, 'anderstadt-stadtparlament');
 
 -- OParl legislative term
 INSERT INTO public.oparl_resolved_legislative_term (id, body_id, name, start_date, end_date, license, keyword, web,

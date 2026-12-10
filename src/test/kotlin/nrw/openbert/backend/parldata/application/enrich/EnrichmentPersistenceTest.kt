@@ -2,10 +2,12 @@ package nrw.openbert.backend.parldata.application.enrich
 
 import jakarta.persistence.EntityManager
 import nrw.openbert.backend.TestcontainersConfiguration
+import nrw.openbert.backend.parldata.adapter.inbound.crawler.processor.BodyProcessor
 import nrw.openbert.backend.parldata.adapter.inbound.crawler.processor.LocationProcessor
 import nrw.openbert.backend.parldata.adapter.inbound.crawler.processor.SystemProcessor
 import nrw.openbert.backend.parldata.adapter.inbound.scheduler.EnrichFailureRecorder
 import nrw.openbert.backend.parldata.adapter.inbound.scheduler.ScheduleDueEnriches
+import nrw.openbert.backend.parldata.adapter.outbound.client.oparl.dto.OparlBodyDto
 import nrw.openbert.backend.parldata.adapter.outbound.client.oparl.dto.OparlLocationDto
 import nrw.openbert.backend.parldata.adapter.outbound.client.oparl.dto.OparlSystemDto
 import nrw.openbert.backend.parldata.application.port.outbound.repository.CrawlTargetRepository
@@ -14,12 +16,15 @@ import nrw.openbert.backend.parldata.application.port.outbound.repository.Enrich
 import nrw.openbert.backend.parldata.application.port.outbound.repository.RawLegislativeTermRepository
 import nrw.openbert.backend.parldata.application.port.outbound.repository.RawLocationRepository
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolveTargetRepository
+import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedBodyRepository
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedLocationRepository
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedSystemRepository
 import nrw.openbert.backend.parldata.application.resolve.Resolver
 import nrw.openbert.backend.parldata.domain.entity.EnrichTarget
 import nrw.openbert.backend.parldata.domain.entity.OparlSystem
 import nrw.openbert.backend.parldata.domain.entity.embeddable.OparlResource
+import nrw.openbert.backend.parldata.domain.entity.enriched.EnrichedBody
+import nrw.openbert.backend.parldata.domain.entity.resolved.ResolvedBody
 import nrw.openbert.backend.parldata.domain.enums.OparlType
 import nrw.openbert.backend.parldata.domain.valueObject.OparlUrl
 import org.junit.jupiter.api.Test
@@ -28,11 +33,14 @@ import org.junit.jupiter.params.provider.CsvSource
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.context.annotation.Import
+import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.data.domain.PageRequest
 import org.springframework.transaction.annotation.Transactional
 import java.time.Instant
 import java.util.UUID
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
@@ -45,6 +53,7 @@ class EnrichmentPersistenceTest(
     @Autowired private val enricher: Enricher,
     @Autowired private val enqueuer: EnrichTargetEnqueuer,
     @Autowired private val resolver: Resolver,
+    @Autowired private val bodyProcessor: BodyProcessor,
     @Autowired private val locationProcessor: LocationProcessor,
     @Autowired private val systemProcessor: SystemProcessor,
     @Autowired private val targetRepository: EnrichTargetRepository,
@@ -53,6 +62,7 @@ class EnrichmentPersistenceTest(
     @Autowired private val rawLocationRepository: RawLocationRepository,
     @Autowired private val rawLegislativeTermRepository: RawLegislativeTermRepository,
     @Autowired private val enrichedLocationRepository: EnrichedLocationInterface,
+    @Autowired private val resolvedBodyRepository: ResolvedBodyRepository,
     @Autowired private val resolvedLocationRepository: ResolvedLocationRepository,
     @Autowired private val resolvedSystemRepository: ResolvedSystemRepository,
     @Autowired private val failureRecorder: EnrichFailureRecorder,
@@ -187,6 +197,56 @@ class EnrichmentPersistenceTest(
         assertNotNull(resolved)
         assertEquals("Rathausplatz 1", resolved.streetAddress)
         assertEquals("12345", resolved.postalCode)
+    }
+
+    @Test
+    fun `a body slug replaces its UUID placeholder and survives a rename`() {
+        val source = resource("body/123")
+        val existing = assertNotNull(resolvedBodyRepository.findByResource(source))
+        assertEquals(existing.id.toString(), existing.slug)
+
+        val raw = bodyProcessor.process(source, OparlBodyDto(name = "Stadt Köln"))
+        val enrichTarget = assertNotNull(targetRepository.findByRawEntityIdAndEntityType(raw.id, OparlType.BODY))
+        enricher.run(enrichTarget.id)
+        entityManager.flush()
+        entityManager.clear()
+
+        assertEquals("stadt-koeln", entityManager.find(EnrichedBody::class.java, raw.id).slug)
+        val resolveTarget =
+            assertNotNull(resolveTargetRepository.findByRawEntityIdAndEntityType(raw.id, OparlType.BODY))
+        resolver.run(resolveTarget.id)
+        entityManager.flush()
+        entityManager.clear()
+
+        assertEquals("stadt-koeln", resolvedBodyRepository.findById(existing.id).orElseThrow().slug)
+
+        bodyProcessor.process(resource("body/123"), OparlBodyDto(name = "Stadtverwaltung Köln"))
+        enricher.run(enrichTarget.id)
+        resolver.run(resolveTarget.id)
+        entityManager.flush()
+        entityManager.clear()
+
+        val renamed = resolvedBodyRepository.findById(existing.id).orElseThrow()
+        assertEquals("Stadtverwaltung Köln", renamed.name)
+        assertEquals("stadt-koeln", renamed.slug)
+    }
+
+    @Test
+    fun `resolved body slugs are unique within each system`() {
+        val source = resource("body/slug-collision")
+        val otherSystem = OparlSystem(OparlUrl("https://another-oparl.example.org"))
+        entityManager.persist(otherSystem)
+        val slug = "anderstadt-stadtparlament"
+
+        val otherBody = ResolvedBody(source.copy(system = otherSystem)).apply { this.slug = slug }
+        resolvedBodyRepository.saveAndFlush(otherBody)
+
+        val duplicateBody = ResolvedBody(source).apply { this.slug = slug }
+        val error =
+            assertFailsWith<DataIntegrityViolationException> {
+                resolvedBodyRepository.saveAndFlush(duplicateBody)
+            }
+        assertContains(error.mostSpecificCause.message.orEmpty(), "uq_oparl_resolved_body_system_slug")
     }
 
     @Test

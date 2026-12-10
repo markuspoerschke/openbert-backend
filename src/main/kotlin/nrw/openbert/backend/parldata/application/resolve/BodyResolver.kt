@@ -1,5 +1,6 @@
 package nrw.openbert.backend.parldata.application.resolve
 
+import nrw.openbert.backend.parldata.application.port.outbound.repository.EnrichBodyRepository
 import nrw.openbert.backend.parldata.application.port.outbound.repository.RawBodyRepository
 import nrw.openbert.backend.parldata.application.port.outbound.repository.ResolvedBodyRepository
 import nrw.openbert.backend.parldata.domain.entity.embeddable.OparlResource
@@ -13,6 +14,7 @@ import java.util.UUID
 class BodyResolver(
     private val rawRepository: RawBodyRepository,
     private val resolvedRepository: ResolvedBodyRepository,
+    private val enrichedRepository: EnrichBodyRepository,
 ) : AbstractEntityResolver() {
     override val entityType = OparlType.BODY
 
@@ -33,7 +35,9 @@ class BodyResolver(
 
     private fun resolve(raw: RawBody): ResolvedBody {
         val resolved = resolvedRepository.findByResource(raw.resource) ?: ResolvedBody.fromRaw(raw)
+        val enriched = enrichedRepository.findById(raw.id).orElse(null)
         resolved.applyValuesFrom(raw)
+        resolved.slug = enriched?.slug ?: resolved.slug
         return resolvedRepository.save(resolved)
     }
 }
