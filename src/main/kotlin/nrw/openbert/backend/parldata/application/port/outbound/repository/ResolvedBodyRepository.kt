@@ -13,6 +13,8 @@ interface ResolvedBodyRepository :
     JpaSpecificationExecutor<ResolvedBody> {
     fun findByResource(resource: OparlResource): ResolvedBody?
 
+    fun findBySlug(slug: String): ResolvedBody?
+
     @Query(
         """
         SELECT

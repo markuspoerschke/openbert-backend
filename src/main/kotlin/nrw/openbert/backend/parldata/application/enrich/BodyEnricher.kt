@@ -27,7 +27,7 @@ class BodyEnricher(
         val enrichedBody = findOrCreateEnrichedBody(rawBody)
 
         if (enrichedBody.slug == null) {
-            // shortcut: A duplicate slug in the same system causes a database exception and stalls resolution.
+            // shortcut: A duplicate slug causes a database exception and stalls resolution.
             // Generate a unique alternative when collision handling is added.
             enrichedBody.assignSlug(slugger.slug(rawBody.name))
             enrichBodyRepository.save(enrichedBody)

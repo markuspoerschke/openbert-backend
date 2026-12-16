@@ -232,21 +232,18 @@ class EnrichmentPersistenceTest(
     }
 
     @Test
-    fun `resolved body slugs are unique within each system`() {
+    fun `resolved body slugs are unique across systems`() {
         val source = resource("body/slug-collision")
         val otherSystem = OparlSystem(OparlUrl("https://another-oparl.example.org"))
         entityManager.persist(otherSystem)
         val slug = "anderstadt-stadtparlament"
 
-        val otherBody = ResolvedBody(source.copy(system = otherSystem)).apply { this.slug = slug }
-        resolvedBodyRepository.saveAndFlush(otherBody)
-
-        val duplicateBody = ResolvedBody(source).apply { this.slug = slug }
+        val duplicateBody = ResolvedBody(source.copy(system = otherSystem)).apply { this.slug = slug }
         val error =
             assertFailsWith<DataIntegrityViolationException> {
                 resolvedBodyRepository.saveAndFlush(duplicateBody)
             }
-        assertContains(error.mostSpecificCause.message.orEmpty(), "uq_oparl_resolved_body_system_slug")
+        assertContains(error.mostSpecificCause.message.orEmpty(), "uq_oparl_resolved_body_slug")
     }
 
     @Test

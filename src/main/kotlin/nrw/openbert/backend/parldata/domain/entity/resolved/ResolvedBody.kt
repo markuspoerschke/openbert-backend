@@ -14,7 +14,7 @@ import nrw.openbert.backend.parldata.domain.entity.raw.RawBody
 @Table(
     uniqueConstraints = [
         UniqueConstraint(columnNames = ["system_id", "url"]),
-        UniqueConstraint(name = "uq_oparl_resolved_body_system_slug", columnNames = ["system_id", "slug"]),
+        UniqueConstraint(name = "uq_oparl_resolved_body_slug", columnNames = ["slug"]),
     ],
 )
 class ResolvedBody(

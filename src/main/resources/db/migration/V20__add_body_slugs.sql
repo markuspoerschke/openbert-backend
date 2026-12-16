@@ -14,7 +14,7 @@ SET slug = id::TEXT;
 
 ALTER TABLE oparl_resolved_body
     ALTER COLUMN slug SET NOT NULL,
-    ADD CONSTRAINT uq_oparl_resolved_body_system_slug UNIQUE (system_id, slug);
+    ADD CONSTRAINT uq_oparl_resolved_body_slug UNIQUE (slug);
 
 INSERT INTO enrich_target
     (id, raw_entity_id, entity_type, created_at, modified_at, reference_count)
