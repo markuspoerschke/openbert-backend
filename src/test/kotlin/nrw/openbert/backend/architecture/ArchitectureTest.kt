@@ -35,6 +35,18 @@ class ArchitectureTest {
     }
 
     @Test
+    fun `shared modules depend only on shared backend code`() {
+        classes()
+            .that()
+            .resideInAPackage("nrw.openbert.backend.shared..")
+            .should()
+            .onlyDependOnClassesThat(
+                not(resideInAPackage("nrw.openbert.backend.."))
+                    .or(resideInAPackage("nrw.openbert.backend.shared..")),
+            ).check(productionClasses)
+    }
+
+    @Test
     fun `ports depend only on domain models and other port contracts within the backend`() {
         classes()
             .that()

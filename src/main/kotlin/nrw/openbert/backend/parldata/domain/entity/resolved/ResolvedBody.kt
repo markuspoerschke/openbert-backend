@@ -1,5 +1,6 @@
 package nrw.openbert.backend.parldata.domain.entity.resolved
 
+import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.OneToMany
 import jakarta.persistence.OrderBy
@@ -10,10 +11,18 @@ import nrw.openbert.backend.parldata.domain.entity.embeddable.OparlResource
 import nrw.openbert.backend.parldata.domain.entity.raw.RawBody
 
 @Entity(name = "oparl_resolved_body")
-@Table(uniqueConstraints = [UniqueConstraint(columnNames = ["system_id", "url"])])
+@Table(
+    uniqueConstraints = [
+        UniqueConstraint(columnNames = ["system_id", "url"]),
+        UniqueConstraint(name = "uq_oparl_resolved_body_slug", columnNames = ["slug"]),
+    ],
+)
 class ResolvedBody(
     resource: OparlResource,
 ) : AbstractBody(resource) {
+    @Column(nullable = false)
+    var slug: String = id.toString()
+
     @OneToMany(mappedBy = "body")
     val organizations: MutableList<ResolvedOrganization> = mutableListOf()
 

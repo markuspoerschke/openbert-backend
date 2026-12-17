@@ -86,6 +86,7 @@ dependencies {
     implementation("org.springframework.security:spring-security-crypto:7.2.0")
     runtimeOnly("io.micrometer:micrometer-registry-otlp")
     runtimeOnly("org.springframework.boot:spring-boot-opentelemetry")
+    implementation("com.ibm.icu:icu4j:79.1")
 }
 
 kotlin {

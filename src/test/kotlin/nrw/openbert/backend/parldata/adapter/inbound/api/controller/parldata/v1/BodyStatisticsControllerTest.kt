@@ -2,10 +2,13 @@ package nrw.openbert.backend.parldata.adapter.inbound.api.controller.parldata.v1
 
 import nrw.openbert.backend.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 import org.springframework.context.annotation.Import
+import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.get
 
@@ -49,17 +52,35 @@ class BodyStatisticsControllerTest(
     }
 
     @Test
-    fun `returns not found for statistics of an unknown body`() {
-        mockMvc.get("/parldata/v1/body/00000000-0000-4000-8000-000000000000/statistics").andExpect {
+    fun `looks up body statistics by slug`() {
+        mockMvc.get("/parldata/v1/body/anderstadt-stadtparlament/statistics").andExpect {
+            status { isOk() }
+            jsonPath("$.files") { value(2) }
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = ["00000000-0000-4000-8000-000000000000", "unknown-body"])
+    fun `returns not found for statistics of an unknown body`(identifier: String) {
+        mockMvc.get("/parldata/v1/body/$identifier/statistics").andExpect {
             status { isNotFound() }
+            content { contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON) }
+            jsonPath("$.detail") { value("Body $identifier does not exist.") }
         }
     }
 
     @Test
     fun `documents body statistics in OpenAPI`() {
-        val responses = "$.paths['/parldata/v1/body/{bodyId}/statistics'].get.responses"
+        val operation = "$.paths['/parldata/v1/body/{body}/statistics'].get"
+        val responses = "$operation.responses"
         mockMvc.get("/docs/openapi.json").andExpect {
             status { isOk() }
+            jsonPath("$operation.parameters.length()") { value(1) }
+            jsonPath("$operation.parameters[0].name") { value("body") }
+            jsonPath("$operation.parameters[0].description") { value("OpenBERT OParl body UUID or slug") }
+            jsonPath("$operation.parameters[0].in") { value("path") }
+            jsonPath("$operation.parameters[0].required") { value(true) }
+            jsonPath("$operation.parameters[0].schema.type") { value("string") }
             jsonPath("$responses['200'].content['application/json'].schema['\$ref']") {
                 value("#/components/schemas/BodyStatisticsDto")
             }

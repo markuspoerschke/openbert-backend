@@ -122,6 +122,7 @@ class MeetingResolverPersistenceTest(
         val resolved = assertNotNull(meetingRepository.findByResource(raw.resource))
         assertEquals(body.id, resolved.body.id)
         assertEquals("Körperschaft für Sitzungsauflösung", body.name)
+        assertEquals(body.id.toString(), body.slug)
     }
 
     @Test
