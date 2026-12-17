@@ -200,20 +200,28 @@ class EnrichmentPersistenceTest(
     }
 
     @Test
-    fun `a body slug replaces its UUID placeholder and survives a rename`() {
+    fun `a body keeps its UUID until the full crawl supplies a name and keeps its slug after a rename`() {
         val source = resource("body/123")
         val existing = assertNotNull(resolvedBodyRepository.findByResource(source))
-        assertEquals(existing.id.toString(), existing.slug)
 
-        val raw = bodyProcessor.process(source, OparlBodyDto(name = "Stadt Köln"))
+        val raw = bodyProcessor.processEmbedded(source, OparlBodyDto())
         val enrichTarget = assertNotNull(targetRepository.findByRawEntityIdAndEntityType(raw.id, OparlType.BODY))
+        enricher.run(enrichTarget.id)
+        val resolveTarget =
+            assertNotNull(resolveTargetRepository.findByRawEntityIdAndEntityType(raw.id, OparlType.BODY))
+        resolver.run(resolveTarget.id)
+        entityManager.flush()
+        entityManager.clear()
+
+        assertNull(entityManager.find(EnrichedBody::class.java, raw.id)?.slug)
+        assertEquals(existing.id.toString(), resolvedBodyRepository.findById(existing.id).orElseThrow().slug)
+
+        bodyProcessor.process(resource("body/123"), OparlBodyDto(name = "Stadt Köln"))
         enricher.run(enrichTarget.id)
         entityManager.flush()
         entityManager.clear()
 
         assertEquals("stadt-koeln", entityManager.find(EnrichedBody::class.java, raw.id).slug)
-        val resolveTarget =
-            assertNotNull(resolveTargetRepository.findByRawEntityIdAndEntityType(raw.id, OparlType.BODY))
         resolver.run(resolveTarget.id)
         entityManager.flush()
         entityManager.clear()

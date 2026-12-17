@@ -2,6 +2,7 @@ package nrw.openbert.backend.parldata.application.enrich
 
 import nrw.openbert.backend.parldata.application.port.outbound.repository.EnrichBodyRepository
 import nrw.openbert.backend.parldata.application.port.outbound.repository.RawBodyRepository
+import nrw.openbert.backend.parldata.domain.entity.AbstractOparlEntity
 import nrw.openbert.backend.parldata.domain.entity.enriched.EnrichedBody
 import nrw.openbert.backend.parldata.domain.entity.raw.RawBody
 import nrw.openbert.backend.parldata.domain.enums.OparlType
@@ -23,6 +24,8 @@ class BodyEnricher(
             rawBodyRepository.findById(rawEntityId).orElseThrow {
                 IllegalArgumentException("Raw body with id $rawEntityId not found")
             }
+
+        if (rawBody.name == AbstractOparlEntity.UNKNOWN) return
 
         val enrichedBody = findOrCreateEnrichedBody(rawBody)
 
