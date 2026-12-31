@@ -83,7 +83,7 @@ dependencies {
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
     implementation("org.springframework.ai:spring-ai-starter-mcp-server-webmvc:2.1.0")
     implementation("io.sentry:sentry-spring-boot-4:8.68.0")
-    implementation("org.springframework.security:spring-security-crypto:7.2.0")
+    implementation("org.springframework.security:spring-security-crypto:7.2.1")
     runtimeOnly("io.micrometer:micrometer-registry-otlp")
     runtimeOnly("org.springframework.boot:spring-boot-opentelemetry")
     implementation("com.ibm.icu:icu4j:79.1")
