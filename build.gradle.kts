@@ -81,7 +81,7 @@ dependencies {
     testImplementation("io.mockk:mockk:1.14.13")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
-    implementation("org.springframework.ai:spring-ai-starter-mcp-server-webmvc:2.1.0")
+    implementation("org.springframework.ai:spring-ai-starter-mcp-server-webmvc:2.1.1")
     implementation("io.sentry:sentry-spring-boot-4:8.68.0")
     implementation("org.springframework.security:spring-security-crypto:7.2.0")
     runtimeOnly("io.micrometer:micrometer-registry-otlp")
